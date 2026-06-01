@@ -1,0 +1,26 @@
+<h1>Усі книги</h1>
+
+<table border="1">
+    <tr>
+        <th>Назва</th>
+        <th>Автор</th>
+        <th>Рік</th>
+        <th>Статус</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.publish_year }}</td>
+
+        <td>
+            {% if book.is_available %}
+                У наявності
+            {% else %}
+                Видана
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
